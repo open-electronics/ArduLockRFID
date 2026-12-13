@@ -150,7 +150,7 @@ void setup() {
     WriteLog(String(Config.Code[i]));
   }
   WriteLog("RFIDs associated:");
-  for (int i=0; i<9; i++) {
+  for (int i=0; i<10; i++) {
     WriteLog(String(Config.RFIDCode[i]));
   }
   WriteLog("Start lock active hour: " + String(Config.HHStartActive));
@@ -510,7 +510,7 @@ void ReadRFID() {
     WriteLog("Read RFID: " + String(Read));
     if(SystemStatus == 0 && CurrentDate.secondstime() >= LastRFIDReadTime + 3 && AttemptBlocked == false && CurrentDate.hour() >= Config.HHStartActive && CurrentDate.hour() <= Config.HHEndActive) {
       //  RFID open lock
-      for(int i=0; i<9; i++) {
+      for(int i=0; i<10; i++) {
         if(Config.RFIDCode[i] == Read) {
           ReadSuccess = true;
         }
